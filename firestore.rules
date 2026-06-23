@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailAdmin() {
+      return isSignedIn() && 
+             request.auth.token.email == "hk28737372@gmail.com" && 
+             request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isEmailAdmin() || 
+             (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Notifications
+    match /notifications/{notificationId} {
+      allow read: if true;
+      allow write, update, delete: if isAdmin() && isValidId(notificationId);
+    }
+
+    // Results
+    match /results/{resultId} {
+      allow read: if true; // Public roll number query
+      allow write, update, delete: if isAdmin() && isValidId(resultId);
+    }
+
+    // Events
+    match /events/{eventId} {
+      allow read: if true;
+      allow write, update, delete: if isAdmin() && isValidId(eventId);
+    }
+
+    // School Settings
+    match /schoolSettings/{settingsId} {
+      allow read: if true;
+      allow write, update: if isAdmin() && isValidId(settingsId);
+    }
+
+    // Admins registry
+    match /admins/{adminId} {
+      allow read: if isSignedIn();
+      allow write: if false; // System bootstrapped
+    }
+  }
+}

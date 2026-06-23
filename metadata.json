@@ -1,0 +1,6 @@
+{
+  "name": "Yosu International School Portal",
+  "description": "An elite International School Management Portal & Public Website for Yosu International School, Deolai Swat, Pakistan. Features custom landing pages, administrative desks, notice boards, events gallery, and a secure student exam result checker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

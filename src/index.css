@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-emerald-950: #022c22;
+  --color-emerald-900: #064E3B;
+  --color-teal-950: #022c22;
+  --color-teal-900: #064E3B;
+  --color-slate-50: #FDFCF7;
+  --color-slate-100: #F9F7F2;
+
+  --color-green-700: #064E3B;
+  --color-green-800: #064E3B;
+  --color-green-900: #022c22;
+
+  --color-emerald-700: #064E3B;
+  --color-emerald-800: #064E3B;
+
+  --color-brand-emerald: #064E3B;
+  --color-brand-green: #064E3B;
+  --color-brand-gold: #D9B061;
+  --color-brand-beige: #FDFCF7;
+  --color-brand-beige-dark: #F9F7F2;
+}
+
+/* Core element styling mapping overrides for Hex Codes on Sophisticated Academic Theme */
+div[class*="bg-[#0e3b2b]"], button[class*="bg-[#0e3b2b]"], header[class*="bg-[#0e3b2b]"], footer[class*="bg-[#0b1a14]"], section[class*="bg-[#071912]"], div[class*="bg-[#0c2f22]"], div[class*="bg-[#0b1c15]"] {
+  background-color: #064E3B !important;
+}
+p[class*="text-[#0e3b2b]"], span[class*="text-[#0e3b2b]"], h1[class*="text-[#0e3b2b]"], h2[class*="text-[#0e3b2b]"], h3[class*="text-[#0e3b2b]"], h4[class*="text-[#0e3b2b]"], button[class*="text-[#0e3b2b]"], a[class*="text-[#0e3b2b]"], select[class*="focus:border-[#0e3b2b]"], input[class*="focus:border-[#0e3b2b]"] {
+  color: #064E3B !important;
+}
+div[class*="border-[#0e3b2b]"], button[class*="border-[#0e3b2b]"], th[class*="border-[#0e3b2b]"], td[class*="border-[#0e3b2b]"] {
+  border-color: #064E3B !important;
+}
+
+div[class*="bg-[#d4af37]"], span[class*="bg-[#d4af37]"], button[class*="bg-[#d4af37]"] {
+  background-color: #D9B061 !important;
+}
+p[class*="text-[#d4af37]"], span[class*="text-[#d4af37]"], h3[class*="text-[#d4af37]"], h4[class*="text-[#d4af37]"], button[class*="text-[#d4af37]"], a[class*="text-[#d4af37]"] {
+  color: #D9B061 !important;
+}
+svg[class*="text-[#d4af37]"] {
+  color: #D9B061 !important;
+}
+div[class*="border-[#d4af37]"], button[class*="border-[#d4af37]"] {
+  border-color: #D9B061 !important;
+}
+
+/* Beautiful academic hover transitions */
+button[class*="bg-[#d4af37]"]:hover, button[class*="hover:bg-[#c29c29]"]:hover, button[class*="hover:bg-[#c6a02b]"]:hover {
+  background-color: #C5A051 !important;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FDFCF7 !important; /* Soft Elegant Eggshell background matching the design specs */
+  color: #1A1A1A !important; /* Sophisticated Academic Charcoal text */
+}
+
+h1, h2, h3, h4, h5, .font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Map standard slate values to our Warm Eggshell palette */
+.bg-slate-50 {
+  background-color: #FDFCF7 !important;
+}
+.bg-slate-100 {
+  background-color: #F9F7F2 !important;
+}
+.bg-slate-200 {
+  border-color: #E5E7EB !important;
+}
+
+/* Beautiful custom fine print adjustments */
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+}

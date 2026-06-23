@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "notification": {
+      "title": "SchoolNotification",
+      "description": "Represents school announcements and bulletins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "message": { "type": "string" },
+        "level": { "type": "string", "enum": ["info", "urgent", "holiday"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "message", "level", "timestamp", "active"]
+    },
+    "result": {
+      "title": "StudentResult",
+      "description": "Represents safe and structured student terminal transcripts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "studentName": { "type": "string" },
+        "gradeClass": { "type": "string" },
+        "examTerm": { "type": "string" },
+        "marks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subjectName": { "type": "string" },
+              "scored": { "type": "number" },
+              "total": { "type": "number" }
+            },
+            "required": ["subjectName", "scored", "total"]
+          }
+        },
+        "status": { "type": "string", "enum": ["Pass", "Fail"] },
+        "remarks": { "type": "string" }
+      },
+      "required": ["id", "rollNumber", "studentName", "gradeClass", "examTerm", "marks", "status", "remarks"]
+    },
+    "event": {
+      "title": "SchoolEvent",
+      "description": "School events, sports, galleries and media links.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "location": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "mediaUrl": { "type": "string" },
+        "thumbnail": { "type": "string" }
+      },
+      "required": ["id", "title", "description", "date", "location", "mediaType", "mediaUrl"]
+    },
+    "settings": {
+      "title": "SchoolSettings",
+      "description": "Primary settings configuring the public front of the institute.",
+      "type": "object",
+      "properties": {
+        "heroTitle": { "type": "string" },
+        "heroSubtitle": { "type": "string" },
+        "telephone": { "type": "string" },
+        "address": { "type": "string" },
+        "email": { "type": "string" },
+        "curriculum": { "type": "string" },
+        "admissionsOpen": { "type": "boolean" },
+        "founderMessage": { "type": "string" },
+        "vision": { "type": "string" },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "desc": { "type": "string" },
+              "year": { "type": "string" }
+            },
+            "required": ["title", "desc", "year"]
+          }
+        }
+      },
+      "required": ["heroTitle", "heroSubtitle", "telephone", "address", "email", "curriculum", "admissionsOpen", "founderMessage", "vision", "milestones"]
+    }
+  },
+  "firestore": {
+    "/notifications/{notificationId}": {
+      "schema": "#/entities/notification",
+      "description": "Announcements made by school administrators."
+    },
+    "/results/{resultId}": {
+      "schema": "#/entities/result",
+      "description": "Student result card details."
+    },
+    "/events/{eventId}": {
+      "schema": "#/entities/event",
+      "description": "School activities and media uploads."
+    },
+    "/schoolSettings/{settingsId}": {
+      "schema": "#/entities/settings",
+      "description": "Global school organization settings."
+    }
+  }
+}
